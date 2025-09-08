@@ -1,0 +1,47 @@
+<article
+  [class]="{
+    'status-open': task().status === 'OPEN',
+    'status-in-progress': task().status === 'IN_PROGRESS',
+    'status-done': task().status === 'DONE'
+  }"
+>
+  <header>
+    @if (!isEditing) {
+      <h3>{{ task().title }}</h3>
+    } @else {
+      <input [(ngModel)]="editTitle" />
+    }
+
+    <p>{{ taskStatus() }}</p>
+  </header>
+
+  @if (!isEditing) {
+    <p>{{ task().description }}</p>
+  } @else {
+    <textarea [(ngModel)]="editDescription"></textarea>
+  }
+
+  <form (ngSubmit)="onChangeTaskStatus(task().id, status.value)">
+    <select #status>
+      <option value="open" [selected]="task().status === 'OPEN'">Open</option>
+      <option value="in-progress" [selected]="task().status === 'IN_PROGRESS'">
+        In-Progress
+      </option>
+      <option value="done" [selected]="task().status === 'DONE'">
+        Completed
+      </option>
+    </select>
+    <p>
+      <button>Change Status</button>
+    </p>
+
+    <button type="button" (click)="delete(task().id)">Delete</button>
+
+    @if (!isEditing) {
+      <button type="button" (click)="startEdit()">Edit</button>
+    } @else {
+      <button type="button" (click)="saveEdit()">Save</button>
+      <button type="button" (click)="cancelEdit()">Cancel</button>
+    }
+  </form>
+</article>
